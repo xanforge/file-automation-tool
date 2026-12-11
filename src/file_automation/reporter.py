@@ -70,10 +70,17 @@ def generate_report(
 
 
 def save_report(report: str, output_path: str) -> str:
-    """Save a generated report to a text file."""
+    """Save a report to a text file without overwriting an existing one.
 
+    If the target exists, ``_1``, ``_2``, ... is appended and the actual
+    path written is returned.
+    """
     destination = Path(output_path).expanduser().resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(report, encoding="utf-8")
-
-    return str(destination)
+    candidate = destination
+    counter = 1
+    while candidate.exists():
+        candidate = destination.parent / f"{destination.stem}_{counter}{destination.suffix}"
+        counter += 1
+    candidate.write_text(report, encoding="utf-8")
+    return str(candidate)

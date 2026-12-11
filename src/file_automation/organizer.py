@@ -38,9 +38,17 @@ def get_category(file_path: Path) -> str:
     return "Other"
 
 
-def get_unique_destination(destination: Path) -> Path:
-    """Return a destination path that does not already exist."""
-    if not destination.exists():
+def get_unique_destination(
+    destination: Path, reserved: set[Path] | None = None
+) -> Path:
+    """Return a destination that neither exists nor is already reserved.
+
+    ``reserved`` tracks destinations planned earlier in the same run, so a
+    dry-run preview of two same-named files plans ``report.txt`` and
+    ``report_1.txt`` instead of promising the same path twice.
+    """
+    reserved = reserved or set()
+    if not destination.exists() and destination not in reserved:
         return destination
 
     counter = 1
@@ -51,7 +59,7 @@ def get_unique_destination(destination: Path) -> Path:
             / f"{destination.stem}_{counter}{destination.suffix}"
         )
 
-        if not candidate.exists():
+        if not candidate.exists() and candidate not in reserved:
             return candidate
 
         counter += 1
@@ -73,11 +81,17 @@ def organize_directory(directory: str, dry_run: bool = True) -> list[dict]:
         raise NotADirectoryError(f"Not a directory: {source}")
 
     results = []
+    reserved: set[Path] = set()
 
     category_names = set(FILE_CATEGORIES) | {"Other"}
 
-    for file_path in source.rglob("*"):
-        if not file_path.is_file():
+    # Shallower files first, then alphabetical: deterministic collision naming.
+    ordered = sorted(
+        source.rglob("*"),
+        key=lambda p: (len(p.relative_to(source).parts), str(p).lower()),
+    )
+    for file_path in ordered:
+        if not file_path.is_file() or file_path.is_symlink():
             continue
 
         relative_parts = file_path.relative_to(source).parts
@@ -89,7 +103,8 @@ def organize_directory(directory: str, dry_run: bool = True) -> list[dict]:
 
         destination_dir = source / category
         original_destination = destination_dir / file_path.name
-        destination = get_unique_destination(original_destination)
+        destination = get_unique_destination(original_destination, reserved)
+        reserved.add(destination)
 
         renamed = destination.name != file_path.name
 
