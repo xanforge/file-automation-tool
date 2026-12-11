@@ -4,14 +4,40 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "file-automation-tool"
-version = "0.1.0"
-description = "A Python utility for automating file organization, duplicate detection, and reporting."
+version = "0.2.0"
+description = "Safely organize files by type, find SHA-256 duplicates, batch-rename with dry-run previews, and generate reports. Never overwrites."
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Godbless Niboro", email = "xandamaestro@gmail.com" },
+]
+keywords = ["file-organization", "automation", "duplicates", "batch-rename", "cli", "productivity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Utilities",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/xanforge/file-automation-tool"
+Repository = "https://github.com/xanforge/file-automation-tool"
+Issues = "https://github.com/xanforge/file-automation-tool/issues"
 
 [project.scripts]
 file-automation = "file_automation.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

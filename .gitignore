@@ -1,16 +1,31 @@
+# Python
 __pycache__/
 *.py[cod]
 *.so
 .Python
 *.egg-info/
+.eggs/
+
+# Environments
 .venv/
 venv/
 env/
 .env
+
+# Tooling caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+
+# Build output (rebuild with: python3 build_executable.py)
 build/
 dist/
+*.pyz
+
+# Local run artifacts
 *.log
+report*.txt
 .DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+# No runtime dependencies: Python 3.10+ standard library only.
+# Tests use unittest (stdlib); pytest also works if installed.

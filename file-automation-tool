@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Executable launcher: run the CLI straight from a clone, no install needed.
+
+    ./file-automation-tool demo
+    ./file-automation-tool organize ./my_files          # dry-run preview
+    ./file-automation-tool organize ./my_files --execute
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from file_automation.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())
