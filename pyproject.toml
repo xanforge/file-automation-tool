@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [
-    { name = "Godbless Niboro", email = "xandamaestro@gmail.com" },
+    { name = "Blxkhearted Xvn", email = "xandamaestro@gmail.com" },
 ]
 keywords = ["file-organization", "automation", "duplicates", "batch-rename", "cli", "productivity"]
 classifiers = [
