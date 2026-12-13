@@ -2,27 +2,36 @@ from pathlib import Path
 import shutil
 
 
+# Extensions people actually receive, not just the textbook ones: WhatsApp
+# voice notes (.opus), iPhone photos (.heic), PowerPoint decks (.pptx),
+# old-phone video (.3gp) and modern tarballs (.tar.xz -> suffix .xz) used to
+# land in Other/ even though their category is obvious.
 FILE_CATEGORIES = {
     "Images": {
-        ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg"
+        ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg",
+        ".heic", ".heif", ".avif", ".tif", ".tiff",
     },
     "Documents": {
-        ".pdf", ".doc", ".docx", ".txt", ".rtf", ".odt"
+        ".pdf", ".doc", ".docx", ".txt", ".rtf", ".odt",
+        ".ppt", ".pptx", ".odp", ".md", ".epub",
     },
     "Spreadsheets": {
-        ".xls", ".xlsx", ".ods"
+        ".xls", ".xlsx", ".ods",
     },
     "Data": {
-        ".csv", ".json", ".xml", ".yaml", ".yml"
+        ".csv", ".tsv", ".json", ".xml", ".yaml", ".yml", ".log",
     },
     "Audio": {
-        ".mp3", ".wav", ".flac", ".aac", ".ogg", ".m4a"
+        ".mp3", ".wav", ".flac", ".aac", ".ogg", ".m4a",
+        ".opus", ".wma",
     },
     "Videos": {
-        ".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv"
+        ".mp4", ".mkv", ".avi", ".mov", ".webm", ".flv",
+        ".3gp", ".m4v",
     },
     "Archives": {
-        ".zip", ".rar", ".7z", ".tar", ".gz"
+        ".zip", ".rar", ".7z", ".tar", ".gz",
+        ".bz2", ".xz", ".zst", ".tgz",
     },
 }
 

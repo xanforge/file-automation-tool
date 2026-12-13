@@ -31,6 +31,22 @@ class OrganizerTests(unittest.TestCase):
         self.assertEqual(get_category(Path("archive.zip")), "Archives")
         self.assertEqual(get_category(Path("unknown.xyz")), "Other")
 
+    def test_get_category_files_people_actually_send(self):
+        # WhatsApp voice note, iPhone photo, PowerPoint deck, old-phone
+        # video and a modern tarball: obvious categories, not Other.
+        self.assertEqual(get_category(Path("PTT-20261213-WA0001.opus")), "Audio")
+        self.assertEqual(get_category(Path("IMG_4021.HEIC")), "Images")
+        self.assertEqual(get_category(Path("pitch.pptx")), "Documents")
+        self.assertEqual(get_category(Path("clip.3gp")), "Videos")
+        self.assertEqual(get_category(Path("backup.tar.xz")), "Archives")
+        self.assertEqual(get_category(Path("export.tsv")), "Data")
+
+    def test_organize_whatsapp_voice_note(self):
+        voice = self.root / "PTT-20261213-WA0001.opus"
+        voice.write_bytes(b"voice")
+        organize_directory(str(self.root), dry_run=False)
+        self.assertTrue((self.root / "Audio" / voice.name).exists())
+
     def test_missing_directory(self):
         with self.assertRaises(FileNotFoundError):
             organize_directory(str(self.root / "does_not_exist"))
