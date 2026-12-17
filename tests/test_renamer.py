@@ -108,6 +108,28 @@ class RenamerTests(unittest.TestCase):
             rename_files(self.root, prefix="../")
         self.assertTrue((self.root / "a.txt").exists())
 
+    def test_windows_reserved_names_rejected(self):
+        self._write("a.txt")
+        for bad in ("CON", "aux.{ext}", "Com1", "lpt9", "nul"):
+            with self.assertRaises(ValueError, msg=bad):
+                rename_files(self.root, bad)
+        self.assertTrue((self.root / "a.txt").exists())
+
+    def test_windows_illegal_characters_and_trailing_dot_rejected(self):
+        # Extensionless, so "report." / "report " really end the name
+        # (with an extension appended they would not be trailing).
+        self._write("scan")
+        for bad in ("invoice:{n}", "what?", 'say "hi"', "report.", "report "):
+            with self.assertRaises(ValueError, msg=bad):
+                rename_files(self.root, bad)
+        self.assertTrue((self.root / "scan").exists())
+
+    def test_lookalike_names_still_allowed(self):
+        self._write("a.txt")
+        for good in ("console", "auxiliary", "com10", "con-2026"):
+            results = rename_files(self.root, good)
+            self.assertEqual(Path(results[0]["destination"]).name, f"{good}.txt")
+
     def test_no_operation_rejected(self):
         self._write("a.txt")
         with self.assertRaises(ValueError):

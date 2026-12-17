@@ -9,6 +9,10 @@ Safety rules enforced here:
 * Renames stay in the file's own directory. Patterns containing path
   separators, ``..`` or NUL are rejected, so a pattern can never move a
   file somewhere else or escape the target directory.
+* Names Windows refuses are rejected too: reserved device names
+  (``CON.txt``, ``aux.pdf``, ``COM1`` ...), ``< > : " | ? *`` and trailing
+  dots/spaces. A batch renamed on Linux or macOS should not fall apart
+  when the files reach a client's Windows machine or shared drive.
 * Symlinks are skipped, never followed or renamed through.
 * Files whose name would not change are reported as ``skipped_unchanged``.
 """
@@ -20,6 +24,14 @@ from pathlib import Path
 
 _PLACEHOLDERS = ("{name}", "{n}", "{ext}")
 _CASES = ("lower", "upper", "title")
+# Windows reserves these device names with any extension (or none):
+# CON.txt and aux.pdf are as unusable there as bare CON. COM10 is fine.
+_WINDOWS_RESERVED = (
+    {"CON", "PRN", "AUX", "NUL"}
+    | {f"COM{i}" for i in range(1, 10)}
+    | {f"LPT{i}" for i in range(1, 10)}
+)
+_WINDOWS_ILLEGAL = set('<>:"|?*')
 
 
 def _validate_directory(directory: str | Path) -> Path:
@@ -86,9 +98,37 @@ def _render_name(
 
     name = f"{prefix}{stem}{suffix}{extension}"
     _validate_fragment(name, "Resulting file name")
+    _validate_windows_name(name, file_path)
     if not Path(name).stem.strip(" ."):
         raise ValueError(f"Rename would produce an empty file name for {file_path.name!r}")
     return name
+
+
+def _validate_windows_name(name: str, file_path: Path) -> None:
+    """Reject a planned name Windows would refuse or silently rewrite.
+
+    Trailing dots/spaces are stripped by Windows, so ``report.txt `` and
+    ``report.txt`` collide there even though they differ here; rejecting
+    beats planning a batch that cannot land as previewed.
+    """
+    illegal = sorted({c for c in name if c in _WINDOWS_ILLEGAL or ord(c) < 32})
+    if illegal:
+        raise ValueError(
+            f"Rename of {file_path.name!r} would produce {name!r}, which "
+            f"contains character(s) Windows forbids in file names: "
+            f"{''.join(illegal)!r}"
+        )
+    if name != name.rstrip(" ."):
+        raise ValueError(
+            f"Rename of {file_path.name!r} would produce {name!r}, ending "
+            "in a dot or space that Windows silently strips"
+        )
+    device = name.split(".", 1)[0].strip().upper()
+    if device in _WINDOWS_RESERVED:
+        raise ValueError(
+            f"Rename of {file_path.name!r} would produce {name!r}: "
+            f"{device} is a reserved Windows device name, with any extension"
+        )
 
 
 def _unique_destination(destination: Path, reserved: set[Path], source: Path) -> Path:

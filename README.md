@@ -105,6 +105,9 @@ dot. The original extension is kept unless your pattern specifies one.
 2. Existing files are never overwritten — collisions get `_1`, `_2`, …
    suffixes, resolved across the whole planned batch before anything moves.
 3. Rename patterns cannot contain `/`, `\` or `..`; renames stay in-folder.
+   Names Windows refuses (`CON.txt`, `aux.pdf`, `invoice:001.pdf`, trailing
+   dots/spaces) are rejected too, so a batch renamed here still lands on a
+   client's Windows machine.
 4. Nothing is ever deleted. Duplicate detection only reports.
 5. Symlinks are skipped. Report saving also refuses to overwrite.
 
