@@ -5,7 +5,7 @@ duplicates by content, and batch-rename with patterns, all behind a dry-run
 preview. Nothing moves until you say so, and existing files are **never
 overwritten**.
 
-Built by **XanForge** (Godbless Niboro). Pure Python 3.10+ standard library —
+Built by **XanForge** (Blxkhearted Xvn). Pure Python 3.10+ standard library —
 no dependencies to install, nothing phoning home, your files stay on your
 machine.
 
@@ -191,4 +191,4 @@ whether this can fix it.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Godbless Niboro.
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Blxkhearted Xvn.
