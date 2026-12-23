@@ -5,7 +5,7 @@ duplicates by content, and batch-rename with patterns, all behind a dry-run
 preview. Nothing moves until you say so, and existing files are **never
 overwritten**.
 
-Built by **XanForge** (Blxkhearted Xvn). Pure Python 3.10+ standard library —
+Built by **XanForge** (Godbless Niboro). Pure Python 3.10+ standard library —
 no dependencies to install, nothing phoning home, your files stay on your
 machine.
 
@@ -105,9 +105,6 @@ dot. The original extension is kept unless your pattern specifies one.
 2. Existing files are never overwritten — collisions get `_1`, `_2`, …
    suffixes, resolved across the whole planned batch before anything moves.
 3. Rename patterns cannot contain `/`, `\` or `..`; renames stay in-folder.
-   Names Windows refuses (`CON.txt`, `aux.pdf`, `invoice:001.pdf`, trailing
-   dots/spaces) are rejected too, so a batch renamed here still lands on a
-   client's Windows machine.
 4. Nothing is ever deleted. Duplicate detection only reports.
 5. Symlinks are skipped. Report saving also refuses to overwrite.
 
@@ -186,7 +183,7 @@ no inflated promises, no fake case studies; the demo above shows exactly the
 kind of thing you get).
 
 - Email: **xandamaestro@gmail.com**
-- Phone/WhatsApp: **+234 703 795 0212**
+- Phone/WhatsApp: **+2348000000000**
 - GitHub: [github.com/xanforge](https://github.com/xanforge)
 
 Tell me what your messiest folder looks like and I'll tell you plainly
@@ -194,4 +191,4 @@ whether this can fix it.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Blxkhearted Xvn.
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Godbless Niboro.
