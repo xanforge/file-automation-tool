@@ -182,8 +182,7 @@ up front, working tool + walkthrough, honest limits stated before you pay —
 no inflated promises, no fake case studies; the demo above shows exactly the
 kind of thing you get).
 
-- Email: **xandamaestro@gmail.com**
-- Phone/WhatsApp: **+2348000000000**
+- Business contact: https://xanforge.github.io/contact.html
 - GitHub: [github.com/xanforge](https://github.com/xanforge)
 
 Tell me what your messiest folder looks like and I'll tell you plainly
